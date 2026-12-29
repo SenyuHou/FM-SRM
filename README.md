@@ -80,8 +80,6 @@ python scripts/run_partition_generalization.py \
   --set device=cuda:0
 ```
 
-This command runs the four noise settings and five random seeds. The formal partition uses `tau_g=0.8`, `tau_l=0.5`, and `k=20`.
-
 ### 3.3 Stages 2 and 3: robust linear probe and calibration
 
 ```bash
@@ -91,17 +89,11 @@ python scripts/train_stage2.py \
   --set device=cuda:0
 ```
 
-The linear probe trains for 50 epochs by default. For each seed, we measure test Top-1 after every epoch and report the maximum as both `accuracy` and `best_test_accuracy`. The first epoch attaining that maximum is `best_test_epoch` (one-based). Summaries report the mean and sample standard deviation of the per-seed maxima.
-
-Macro-F1, Top-5 where applicable, and CIFAR calibration metrics use the same selected epoch. For WebVision, ILSVRC12-50 provides the test scores. The WebVision validation checkpoint and its metrics are reported separately. Using test labels to select the epoch can give an optimistic estimate of generalization.
-
 ## 4. Method Defaults
 
 The paper-aligned defaults use seeds `1-5`, `tau_g=0.8`, `tau_l=0.5`, `k=20`, Hard-sample GCE `q=0.7`, prototype temperature `T_p=0.1`, anchor fraction `kappa=0.1`, and calibration target `xi=0.995`.
 
 ## 5. Reusing Existing Feature Caches
-
-Feature caches are intentionally excluded from Git. A cache from another checkout can be reused without copying it:
 
 ```bash
 python scripts/run_partition_generalization.py \
@@ -111,17 +103,4 @@ python scripts/run_partition_generalization.py \
   --set backbone=vit_b16_imagenet \
   --set features_root=/path/to/existing/features \
   --set data_root=/path/to/existing/data
-```
-
-Legacy `features/cifar10/vit_b16/` caches are automatically recognized as `vit_b16_imagenet` caches after metadata and sample-order validation.
-
-## 6. Outputs
-
-Generated data, features, partitions, logits, and experiment outputs are ignored by Git. The main output locations are:
-
-```text
-outputs/generalization/       # FM-SRM Stage-1 partitions and metrics
-outputs/stage2/best_test/<backbone>/<dataset>/  # CIFAR runs, summaries and artifacts
-outputs/stage2/best_test/backbone_comparison/   # CIFAR cross-backbone summary
-outputs/real_noise/stage2/best_test/ours/       # Animal-10N and WebVision runs and summaries
 ```
