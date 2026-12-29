@@ -1,0 +1,45 @@
+# Datasets, pretrained representations, and model artifacts
+/data/
+/features/
+/outputs/
+/checkpoints/
+/tmp/
+/logs/
+/docs/
+/tests/
+/CITATION.cff
+/LICENSE
+
+# Local-only comparison implementations
+/THIRD_PARTY_NOTICES.md
+/configs/stage2_baselines.yaml
+/lnl_foundation/baselines/
+/lnl_foundation/partition/simifeat.py
+/lnl_foundation/results/
+/lnl_foundation/training/baseline_linear_probe.py
+/scripts/run_clean_lp.py
+/scripts/run_simifeat.py
+/scripts/run_stage1_baseline.py
+/scripts/run_stage2_baseline.py
+/scripts/summarize_ece.py
+*.pt
+*.pth
+*.ckpt
+*.npz
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+nohup.out
